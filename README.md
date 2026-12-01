@@ -50,8 +50,6 @@ results/        Experimental results, statistical summaries and figures
 
 runs/           Locally generated training checkpoints and JSONL logs
 
-WorkPlan.md     Work plan per team member
-
 requirements.txt
 test_marl_env.py
 ```
