@@ -12,9 +12,6 @@ from scipy.stats import t
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 
 
-
-
-
 RUNS = Path("runs")
 OUT = Path("results/part_c/training_analysis")
 
@@ -32,7 +29,6 @@ ROLLOUT_STEPS = 1000
 SMOOTHING_WINDOW = 10
 
 OUT.mkdir(parents=True, exist_ok=True)
-
 
 
 # Load and validate training logs
@@ -71,7 +67,6 @@ def load_logs():
     return data
 
 
-
 # Seed-level stats
 
 
@@ -98,7 +93,7 @@ def save_figure(fig, filename):
     fig.savefig(path, dpi=300,bbox_inches="tight")
     plt.close(fig)
     print(f"Saved: {path}")
-    
+
 def format_steps(x, pos=None):
     x = float(x)
     if abs(x) >= 1_000_000:
@@ -137,7 +132,7 @@ def plot_learning_curves(data):
         ax.plot(raw_arm["env_steps"],raw_arm["mean"],color=color,alpha=0.18,linewidth=0.8)# Unsmoothed mean
         ax.plot( group["env_steps"],group["mean"],color=color,linewidth=2,label=arm)# Smoothed mean
         ax.fill_between(group["env_steps"],group["lower"],group["upper"],color=color,alpha=0.15)# Confidence Interval across training seeds
-        
+
     ax.set_xlabel("Environment steps")
     ax.set_ylabel("Mean episode return")
     ax.set_title("Training learning curves across five independent seeds")
@@ -145,7 +140,6 @@ def plot_learning_curves(data):
     ax.legend(title="10-update rolling mean; 95% CI")
     apply_step_axis_format(ax)
     save_figure(fig,"01_training_learning_curves.png")
-
 
 
 # Graph 2: Individual seed learning curves
@@ -160,7 +154,7 @@ def plot_individual_seeds(data):
             run = group[ group["seed"] == seed ].sort_values("env_steps")
             smoothed = run["ep_return_mean"].rolling(SMOOTHING_WINDOW,min_periods=SMOOTHING_WINDOW ).mean()
             ax.plot(run["env_steps"],smoothed, linewidth=1.3,label=f"Seed {seed}")
-            
+
         ax.set_title(arm)
         ax.set_xlabel("Environment steps")
         ax.grid(alpha=0.2)
@@ -172,12 +166,11 @@ def plot_individual_seeds(data):
     save_figure( fig,"02_individual_seed_learning_curves.png")
 
 
-
 # Graph 3: Optimization diagnostics
 
 def plot_optimization_diagnostics(data):
 
-    metrics = [ ("value_loss", "Value loss"),("policy_loss", "Policy loss"), ("dist_entropy", "Policy entropy"), ("actor_grad_norm", "Actor gradient norm"), 
+    metrics = [ ("value_loss", "Value loss"),("policy_loss", "Policy loss"), ("dist_entropy", "Policy entropy"), ("actor_grad_norm", "Actor gradient norm"),
                ("critic_grad_norm", "Critic gradient norm"), ("ratio", "PPO probability ratio")]
     fig, axes = plt.subplots( 2, 3,figsize=(15, 8))
     for ax, (metric, label) in zip( axes.flat, metrics):
@@ -196,7 +189,6 @@ def plot_optimization_diagnostics(data):
     axes[0, 0].legend()
     fig.suptitle("MAPPO optimization diagnostics across five training seeds" )
     save_figure( fig,"03_optimization_diagnostics.png")
-
 
 
 # Training duration and return summary
@@ -248,7 +240,7 @@ def summarize_training(data):
             mean_training_minutes=("estimated_training_minutes", "mean" ),
             min_training_minutes=("estimated_training_minutes", "min" ),
             max_training_minutes=( "estimated_training_minutes", "max" ),
-            total_training_minutes=("estimated_training_minutes", "sum" )).reset_index() 
+            total_training_minutes=("estimated_training_minutes", "sum" )).reset_index()
         )
 
     summary.to_csv( OUT / "training_summary_by_arm.csv", index=False )
@@ -257,7 +249,6 @@ def summarize_training(data):
     print("\nCONTROLLER TRAINING SUMMARY\n")
     print( summary.round(4).to_string(index=False) )
     print("\nTotal estimated training hours:",round(per_seed["estimated_training_minutes"].sum() / 60, 3))
-
 
 
 # Main

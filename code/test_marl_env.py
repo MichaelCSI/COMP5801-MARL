@@ -13,7 +13,6 @@ EPISODE_STEPS = 24
 # 1. Check PyTorch / GPU
 
 
-
 print("1. PYTORCH / GPU CHECK")
 
 
@@ -26,7 +25,6 @@ else:
     print("GPU: CPU only")
 
 # 2. Create decentralized CityLearn environment
-
 
 
 print("2. CITYLEARN ENVIRONMENT CHECK")
@@ -50,7 +48,6 @@ print("Decentralized multi-agent environment: OK")
 # 3. Inspect observations and action spaces
 
 
-
 print("3. AGENT OBSERVATION / ACTION CHECK")
 
 
@@ -70,7 +67,6 @@ for i in range(num_agents):
     )
 
 # 4. Run decentralized joint actions
-
 
 
 print("4. MULTI-AGENT INTERACTION CHECK")

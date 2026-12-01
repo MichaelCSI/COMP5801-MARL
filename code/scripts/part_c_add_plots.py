@@ -19,7 +19,6 @@ import pandas as pd
 from scipy.stats import t
 
 
-
 ROOT = Path("results") / "part_c"
 OUT = ROOT / "extra_plots"
 
@@ -27,8 +26,6 @@ TEST = ROOT / "test_combined" / "analysis" / "per_seed.csv"
 VALIDATION = ROOT / "validation_combined" / "analysis" / "per_seed.csv"
 
 ARMS = (("M0", "M0"),("M1", "M1 p=1.0"),("M1-RND", "M1-RND p=1.0"),)
-
-
 
 
 def ci95(values):
@@ -78,7 +75,6 @@ def plot_per_seed_improvement(test):
     save(fig, "01_per_seed_improvement.png")
 
 
-
 #  Peak reduction versus electricity cost
 
 
@@ -95,7 +91,6 @@ def plot_peak_cost_tradeoff(test):
     ax.grid(alpha=0.2)
     ax.legend(title="Dots = seeds; stars = means")
     save(fig, "02_peak_cost_tradeoff.png")
-
 
 
 #Absolute battery correlation
@@ -177,7 +172,6 @@ def plot_absolute_correlation(test):
     save(fig, "03_absolute_correlation.png")
 
 
-
 # HOLD versus standard message dropout
 
 
@@ -250,7 +244,6 @@ def plot_hold_effect(test):
     save(fig, "04_hold_paired_effect.png")
 
 
-
 #Validation versus test performance
 
 
@@ -301,9 +294,6 @@ def plot_validation_vs_test(validation, test):
     ax.legend(title="95% CIs across five training seeds")
 
     save(fig, "05_validation_vs_test.png")
-
-
-
 
 
 def main():
