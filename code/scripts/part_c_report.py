@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import t
 
-from marl.part_c.statistics import (paired_comparisons, paired_interval,
+from marl.part_c.statistics import (paired_comparisons,
                                     robustness_table, robustness_arm_comparison, seed_summary)
 
 

@@ -6,7 +6,6 @@ from scipy.stats import t
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.ticker import FuncFormatter
 
 ROOT = Path('results/part_c')
 CONDITIONS = {'M0':'M0', 'M1':'M1 p=1.0', 'M1-RND':'M1-RND p=1.0', 'I0':'I0', 'M-FULL':'M-FULL'}
