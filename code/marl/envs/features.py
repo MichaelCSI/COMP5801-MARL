@@ -1,4 +1,4 @@
-"""Data for the peer-SoC informativeness check (proposal feedback, after G1).
+"""Data for the peer-SoC informativeness check (proposal feedback, after gate G1; see README).
 
 Question: can agent i predict its peers' SoC from its own observation? If a
 regression of peer SoC on o_i fits closely, the peer-SoC message carries

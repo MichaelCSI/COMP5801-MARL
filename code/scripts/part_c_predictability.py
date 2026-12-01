@@ -52,7 +52,7 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     print(f'Wrote {len(rows)} directed peer regressions: {args.out}')
-    print('CAUTION: high R2 is predictive association, not proof that messages are useless.')
+    print('Note: high R2 is predictive association, not proof that messages are useless.')
 
 
 if __name__ == '__main__':

@@ -1,9 +1,9 @@
 
-"""Train reproducibly by (arm, seed) using your team's existing scripts.train.run.
+"""Train every (arm, seed) pair reproducibly with scripts.train.run.
 
     python -m scripts.part_c_train --arms M0 M1 --dry-run
     python -m scripts.part_c_train --arms M0 M1 --steps 200000
-    # Only after decision D1:
+    # M1-RND (proposal decision point D1, see README):
     python -m scripts.part_c_train --arms M1-RND --steps 200000
 """
 from __future__ import annotations

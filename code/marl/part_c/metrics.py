@@ -1,7 +1,7 @@
 
 """One evaluation record -> comparable metrics; no CityLearn/torch dependency.
 
-Use REALIZED battery meter energy, not requested normalized policy actions, for H3.
+Use realized battery meter energy, not requested normalized policy actions, for H3.
 A constant or missing power trace has undefined Pearson correlation and is excluded;
 we report how many of the n(n-1)/2 correlations were estimable.
 """

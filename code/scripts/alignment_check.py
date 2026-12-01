@@ -1,4 +1,4 @@
-"""Reward alignment check (proposal Section 2, part of gate G1).
+"""Reward alignment check (proposal Section 2, part of gate G1; see README).
 
     python -m scripts.alignment_check --m0 runs/M0_s0.pt [--m0 runs/M0_s1.pt ...]
 

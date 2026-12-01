@@ -87,7 +87,7 @@ def main() -> None:
     parser.add_argument('--final-test', action='store_true',
                         help='explicitly authorize held-out test evaluation')
     parser.add_argument('--arms', nargs='+', default=['M0', 'M1'],
-                        help='default is the D1 comparison; add M1-RND after D1')
+                        help='default is the D1 comparison; add M1-RND after D1 (see README)')
     parser.add_argument('--seeds', type=int, nargs='+', default=[0, 1, 2, 3, 4])
     parser.add_argument('--replicates', type=int, default=10)
     parser.add_argument('--checkpoints', type=Path, default=Path('runs'))

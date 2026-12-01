@@ -2,7 +2,7 @@
 """Paired training-seed inference for the project (not replicate-level t-tests).
 
 With fixed evaluation outage seed, independent channel-drop replicates for a
-single trained network are repeated measurements, NOT independent network seeds.
+single trained network are repeated measurements, not independent network seeds.
 Each (arm, condition, seed) is first averaged over evaluation replicates.
 """
 from __future__ import annotations
