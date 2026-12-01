@@ -62,7 +62,7 @@ class ToyDistrictEnv:
         # squared load under no-battery control
         self._mean_cost_no_battery, self._mean_sq_load_no_battery = self._no_battery_means()
 
-    ############### profiles ###############
+    ################ profiles ###############
     def _profile(self, time_step: int):
         """(hour, base load per building, solar per building, price) at a time step."""
         hour = time_step % 24
@@ -98,7 +98,7 @@ class ToyDistrictEnv:
         self._load = base_load * (1 + self.noise * self.rng.standard_normal(self.n_agents))
         self._solar = solar * (1 + self.noise * self.rng.standard_normal(self.n_agents)).clip(0)
 
-    # contract ---------------------------------------------------------
+    ################ contract ###############
     def reset(self, seed=None, options=None):
         if seed is not None:
             self.rng = np.random.default_rng(seed)

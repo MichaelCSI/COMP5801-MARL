@@ -160,7 +160,7 @@ class DistrictBatteryEnv(CityLearnAdapter):
         self._r0_envs: dict = {}
         self._r0_logs: dict = {}
 
-    # ------------------------------------------------------------------ setup
+    ################ setup ###############
     def _check_frozen_observations(self) -> None:
         expected = self.frozen.get("observation_names")
         if expected is None:
@@ -183,7 +183,7 @@ class DistrictBatteryEnv(CityLearnAdapter):
         return calendar_outage_signals(self._outage_models, seed,
                                        seconds_per_time_step=float(self.env.seconds_per_time_step))
 
-    # ------------------------------------------------------------------- loop
+    ################ loop ###############
     def reset(self, seed=None, options=None):
         if seed is None:
             seed = int(np.random.randint(2 ** 31 - 1))
@@ -240,7 +240,7 @@ class DistrictBatteryEnv(CityLearnAdapter):
         info["building_net_load"] = building_loads.astype(np.float32)
         return obs, float(reward), terminated, truncated, info
 
-    # ------------------------------------------------------------------- KPIs
+    ################ KPIs ###############
     def kpis(self) -> dict:
         """KPIs of the episode run so far (pass as ``on_episode_end``).
 
