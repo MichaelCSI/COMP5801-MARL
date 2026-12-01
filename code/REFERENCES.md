@@ -64,8 +64,3 @@ Failures," IEEE Internet of Things Journal, 2021.
 
 PyTorch, NumPy, pandas, Gymnasium, SciPy, Matplotlib and pytest, at the versions
 pinned in `requirements.txt`.
-
-## AI assistance
-
-Claude (Anthropic), 2026. Claude assisted in parts of the implementation 
-and created most of the test cases in `tests/`.
