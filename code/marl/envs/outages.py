@@ -1,6 +1,6 @@
 """Calendar outage seeding (Part A, proposal Section 1 "Action and outages").
 
-Problem (see WorkPlan.md): in the Phase 3.3 schema every building's
+Problem: in the Phase 3.3 schema every building's
 ``ReliabilityMetricsPowerOutage`` has a fixed ``random_seed`` (57841) that
 ``CityLearnEnv.reset(seed)`` does not reach, and CityLearn draws the outage
 signal per *episode*, starting from the episode's first step. So every

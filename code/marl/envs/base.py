@@ -1,8 +1,7 @@
 """The environment contract the MAPPO trainer depends on.
 
-Andrea's CityLearn wrapper (reward, KPIs, split, outage seeding) only has to
-expose this interface for the trainer, the message channel and Vishal's
-runner to work unchanged. ``check_env_contract`` verifies it.
+Any environment that exposes this interface works unchanged with the
+trainer, the message channel and the evaluation runner. ``check_env_contract`` verifies it.
 
     env.n_agents                 int, number of buildings (6)
     env.obs_dims                 list[int], local observation length per agent

@@ -409,7 +409,7 @@ class TestEvaluate(unittest.TestCase):
 
 
 class TestOnProjectEnv(unittest.TestCase):
-    """Every arm's inputs and the evaluation conditions on Andrea's DistrictBatteryEnv."""
+    """Every arm's inputs and the evaluation conditions on DistrictBatteryEnv."""
 
     def test_training_inputs_for_every_arm(self):
         from marl.mappo import ARMS

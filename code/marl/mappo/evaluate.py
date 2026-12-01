@@ -54,7 +54,7 @@ def evaluate(
         rewards   (T,)
         infos     list of step info dicts
         return    float
-        kpis      ``on_episode_end(env)`` (Andrea's KPIs), or None
+        kpis      ``on_episode_end(env)`` (the env's KPIs), or None
     """
     n_agents = env.n_agents
     records = []

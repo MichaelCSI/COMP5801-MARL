@@ -1,7 +1,8 @@
-"""Thin CityLearn -> contract adapter (TEMPORARY, Member B).
+"""Thin CityLearn -> contract adapter.
 
-This exists so the MAPPO trainer can be run on real CityLearn before
-Andrea's wrapper lands. It is deliberately minimal:
+Base class of ``marl.envs.district_env.DistrictBatteryEnv``, which adds the
+proposal's reward, outage seeding and KPIs. On its own it is deliberately
+minimal:
 
 * decentralized (``central_agent=False``), one agent per building;
 * only the electrical-storage action is active (cooling / DHW disabled);
@@ -19,17 +20,17 @@ Andrea's wrapper lands. It is deliberately minimal:
 * ``soc()`` reads each building's ``electrical_storage_soc`` observation;
 * ``global_state()`` = shared observations once + every building's local
   (non-shared) observations, i.e. the true state with nothing dropped;
-* the shared reward is a PLACEHOLDER (sum of CityLearn's per-building
-  rewards) unless ``reward_fn`` is given. The proposal's reward
-  (normalized cost + squared district load) belongs to Andrea's wrapper.
+* the shared reward is the sum of CityLearn's per-building rewards unless
+  ``reward_fn`` is given. The proposal's reward (normalized cost + squared
+  district load) is in ``DistrictBatteryEnv``.
 
-Not handled here (Andrea's wrapper): outage seeding. In the Phase 3.3 schema
+Not handled here (see ``marl.envs.outages``): outage seeding. In the Phase 3.3 schema
 every building's stochastic outage model has a fixed seed (57841) that
 ``reset(seed)`` does not reach, so outages are identical in every episode and
 absent from windows shorter than ~43 days.
 
-When Andrea's wrapper is ready it only has to satisfy
-``marl.envs.base.check_env_contract``; nothing in the trainer changes.
+Any environment that satisfies ``marl.envs.base.check_env_contract`` works
+with the trainer unchanged.
 """
 from __future__ import annotations
 
@@ -178,7 +179,7 @@ class CityLearnAdapter:
         if self.reward_fn is not None:
             reward = float(self.reward_fn(self.env, building_rewards))
         else:
-            reward = float(np.sum(building_rewards))   # placeholder until Andrea's reward
+            reward = float(np.sum(building_rewards))   # default: sum of per-building rewards
 
         info = dict(info or {})
         info["building_rewards"] = np.asarray(building_rewards, dtype=np.float32)

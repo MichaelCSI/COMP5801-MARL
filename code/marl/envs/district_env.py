@@ -1,6 +1,6 @@
 """The project's CityLearn environment (Part A, Andrea).
 
-``DistrictBatteryEnv`` extends Michael's temporary ``CityLearnAdapter``, which
+``DistrictBatteryEnv`` extends ``CityLearnAdapter``, which
 already handles the parts of the contract tested in
 ``tests/test_citylearn_adapter.py``: battery-only decentralized control, the
 chronological split, window seeds, truncation at the window end,

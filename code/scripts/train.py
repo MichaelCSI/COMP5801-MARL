@@ -27,7 +27,7 @@ def make_env(name: str, episode_steps: int):
         from marl.envs.district_env import DistrictBatteryEnv
         return DistrictBatteryEnv(split="train", episode_time_steps=episode_steps)
     if name == "citylearn-temp":
-        # Michael's temporary adapter (placeholder reward, no outage seeding)
+        # bare adapter: summed CityLearn rewards, no outage seeding
         from marl.envs.citylearn_adapter import CityLearnAdapter
         return CityLearnAdapter(episode_time_steps=episode_steps)
     raise ValueError(name)
