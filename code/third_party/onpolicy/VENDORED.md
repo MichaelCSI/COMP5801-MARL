@@ -41,4 +41,5 @@ wandb and tensorboardX and target the MPE env API.
 * `onpolicy/__init__.py` is replaced by a one-line package file (upstream's
   imports every environment).
 * **No other file is modified.** `MANIFEST.sha256` holds the upstream hashes,
-  and `tests/test_vendored_onpolicy.py` fails if any vendored file changes.
+  and `TestVendoredOnPolicy` in `tests/test_onpolicy_args.py` fails if any
+  vendored file changes.
